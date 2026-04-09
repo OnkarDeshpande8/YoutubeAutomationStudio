@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YT Automation Studio - Script Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#d2bbff",
+                        "inverse-on-surface": "#313030",
+                        "tertiary": "#ffb784",
+                        "background": "#131313",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "on-surface-variant": "#ccc3d8",
+                        "error": "#ffb4ab",
+                        "surface-container": "#201f1f",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-tint": "#d2bbff",
+                        "on-primary-container": "#ede0ff",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed-variant": "#523787",
+                        "surface-bright": "#3a3939",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary": "#3b1e6f",
+                        "on-secondary-container": "#c3a6ff",
+                        "on-tertiary-fixed": "#301400",
+                        "secondary-container": "#523787",
+                        "surface": "#131313",
+                        "on-tertiary": "#4f2500",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-variant": "#353534",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-primary": "#732ee4",
+                        "outline": "#958da1",
+                        "on-tertiary-container": "#ffe0cd",
+                        "surface-dim": "#131313",
+                        "tertiary-container": "#a15100",
+                        "primary-fixed": "#eaddff",
+                        "primary": "#d2bbff",
+                        "primary-container": "#7c3aed",
+                        "on-primary-fixed": "#25005a",
+                        "on-primary": "#3f008e",
+                        "surface-container-highest": "#353534",
+                        "outline-variant": "#4a4455",
+                        "secondary": "#d2bbff",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#eaddff",
+                        "tertiary-fixed": "#ffdcc6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(58, 57, 57, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a4455;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-8 z-30 bg-neutral-950 dark:bg-[#131313] border-b border-white/5 shadow-2xl shadow-black/50">
+<div class="flex items-center gap-4">
+<span class="text-xl font-black bg-gradient-to-br from-[#d2bbff] to-[#7c3aed] bg-clip-text text-transparent">YT Automation Studio</span>
+<div class="h-6 w-[1px] bg-outline-variant/20 mx-2"></div>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm font-medium">
+<span>Projects</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-on-surface">The Future of AI Art</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-neutral-400 hover:text-violet-300 transition-colors cursor-pointer" data-icon="notifications">notifications</span>
+<div class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-neutral-400 hover:text-violet-300 transition-colors cursor-pointer" data-icon="help_outline">help_outline</span>
+<button class="bg-primary text-on-primary-fixed px-4 py-1.5 rounded font-bold text-sm hover:scale-95 active:scale-90 transition-transform">Create Video</button>
+<img alt="Admin Avatar" class="w-8 h-8 rounded-full border border-white/10" data-alt="Close-up professional portrait of a tech professional with soft lighting and a clean neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACRiWciaO-_k1gTWSLVjdrtTQSzPZCUIQhBjVCBdXpO5Qi3qOp39guTCEX1LiUINoazCT6tFm7Vzgt_uBL2CzLyv0Xlpt94S8kN9k2tGxnuboTZg3HIQ0_YjPTw4h3xqUhsl-H9vmd9FYSgZwuL6Epa45PZXUeWVMuCHzwBftlbUE996IJWZbz5HIcZ8P7BM8d4GUvTVK5xk4zwq6-2PaGALz8dUbM0JQ9f-158RQ1mtNKSZUUwkbzvkKeZEzHrfdh-CcnqNSBerER"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 flex-col z-40 bg-neutral-900 dark:bg-[#1c1b1b] border-r-0 font-sans text-sm tracking-tight Inter">
+<div class="p-6">
+<div class="text-lg font-bold tracking-tighter text-neutral-100 mb-1">YT Automation</div>
+<div class="text-[10px] uppercase tracking-widest text-violet-400 font-bold opacity-80">Studio Pro</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Active State: Projects -->
+<a class="flex items-center gap-3 px-4 py-3 text-violet-300 bg-violet-500/10 border-r-2 border-violet-500 opacity-90 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="folder_copy">folder_copy</span>
+<span>Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+<span>SFX Library</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="vpn_key">vpn_key</span>
+<span>Key Manager</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>Profiles</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-surface-container-low rounded-lg p-3 border border-white/5">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm text-on-primary-container" data-icon="bolt">bolt</span>
+</div>
+<div>
+<div class="text-xs font-bold">Storage Full</div>
+<div class="text-[10px] text-on-surface-variant">88% of 100GB used</div>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[88%]"></div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 pt-16 h-screen flex flex-col bg-surface overflow-hidden">
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Column: Scene List (40%) -->
+<section class="w-[40%] flex flex-col border-r border-white/5 bg-surface-container-low">
+<div class="p-6 flex items-center justify-between border-b border-white/5">
+<div>
+<h2 class="text-lg font-bold">10 Scenes</h2>
+<p class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold mt-1">Script sequence</p>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-highest text-on-surface rounded text-xs font-bold hover:bg-primary/10 transition-colors border border-white/5">
+<span class="material-symbols-outlined text-sm" data-icon="refresh">refresh</span>
+                        Regenerate Script
+                    </button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-3">
+<!-- Scene 1 -->
+<div class="bg-surface-container p-4 rounded-lg cursor-pointer hover:bg-surface-container-high transition-all group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-mono text-on-surface-variant">SCENE 01</span>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[10px] font-bold">MARCUS (PRO)</span>
+<span class="text-[10px] text-on-surface-variant">00:08s</span>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2 leading-relaxed italic">"Welcome to the evolution of creativity. In this episode, we dive into how AI is reshaping the art world..."</p>
+</div>
+<!-- Scene 2 -->
+<div class="bg-surface-container p-4 rounded-lg cursor-pointer hover:bg-surface-container-high transition-all group">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-mono text-on-surface-variant">SCENE 02</span>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[10px] font-bold">MARCUS (PRO)</span>
+<span class="text-[10px] text-on-surface-variant">00:12s</span>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2 leading-relaxed italic">"From neural networks to generative masterpieces, the tools are changing, but the vision remains human."</p>
+</div>
+<!-- Scene 3: SELECTED -->
+<div class="bg-surface-container-high p-4 rounded-lg cursor-pointer border-l-4 border-primary transition-all shadow-lg shadow-black/20">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-mono text-primary font-bold">SCENE 03</span>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-bold">CLARA (NEURAL)</span>
+<span class="text-[10px] text-primary">00:15s</span>
+</div>
+</div>
+<p class="text-sm text-on-surface leading-relaxed font-medium italic">"But what happens when the brush starts thinking for itself? Let's explore the philosophical rift in modern digital galleries."</p>
+</div>
+<!-- Additional Mock Scenes -->
+<div class="bg-surface-container p-4 rounded-lg cursor-pointer hover:bg-surface-container-high transition-all opacity-60">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-mono text-on-surface-variant">SCENE 04</span>
+<span class="text-[10px] text-on-surface-variant">00:10s</span>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2 italic">"Critics argue that code lacks soul, while pioneers see a new frontier of collaborative intelligence..."</p>
+</div>
+<div class="bg-surface-container p-4 rounded-lg cursor-pointer hover:bg-surface-container-high transition-all opacity-60">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-mono text-on-surface-variant">SCENE 05</span>
+<span class="text-[10px] text-on-surface-variant">00:09s</span>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2 italic">"Let's look at the data behind the top NFT auctions of the last quarter to see where the money is moving."</p>
+</div>
+</div>
+</section>
+<!-- Right Column: Scene Detail (60%) -->
+<section class="w-[60%] flex flex-col bg-surface overflow-y-auto">
+<div class="p-8 space-y-8">
+<!-- Audio & Text Section -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Audio Engine</h3>
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-on-surface-variant font-mono">ID: S03-BETA-09</span>
+<span class="material-symbols-outlined text-sm text-primary" data-icon="analytics">analytics</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant">Voice</label>
+<select class="w-full bg-surface-container-lowest border-outline-variant/20 rounded text-sm p-2.5 focus:ring-1 focus:ring-primary focus:border-primary transition-all">
+<option>Clara (Neural High-Fidelity)</option>
+<option>Marcus (Professional Narrative)</option>
+<option>Echo (Synthesized Calm)</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant">Style / Emotion</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant/20 rounded text-sm p-2.5 focus:ring-1 focus:ring-primary focus:border-primary transition-all" type="text" value="Philosophical, curious, slightly echoing"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant">TTS Text</label>
+<textarea class="w-full bg-surface-container-lowest border-outline-variant/20 rounded text-sm p-4 font-mono leading-relaxed focus:ring-1 focus:ring-primary focus:border-primary transition-all resize-none" rows="4">But what happens when the brush starts thinking for itself? Let's explore the philosophical rift in modern digital galleries.</textarea>
+</div>
+</div>
+<!-- Visual Section -->
+<div class="space-y-4">
+<h3 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Visual &amp; Effects</h3>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant">AI Image Prompt (Flux.1 / Midjourney)</label>
+<textarea class="w-full bg-surface-container-lowest border-outline-variant/20 rounded text-sm p-4 text-on-surface focus:ring-1 focus:ring-primary focus:border-primary transition-all resize-none" rows="3">Cinematic close-up of a robotic hand holding a traditional paintbrush, painting a neural network on a canvas made of starlight, dramatic neon lighting, hyper-realistic, 8k --ar 16:9</textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant">Visual Effect</label>
+<select class="w-full bg-surface-container-lowest border-outline-variant/20 rounded text-sm p-2.5">
+<option>Deep Dream Glow</option>
+<option>VHS Glitch Subtle</option>
+<option>Film Grain + Light Leak</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant">Transition</label>
+<select class="w-full bg-surface-container-lowest border-outline-variant/20 rounded text-sm p-2.5">
+<option>Morph Cut (AI Optimized)</option>
+<option>Dissolve to White</option>
+<option>Geometric Wipe</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Soundscape Section -->
+<div class="space-y-4 pb-12">
+<h3 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Spatial Audio Environment</h3>
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="surround_sound">surround_sound</span>
+</div>
+<div>
+<div class="text-sm font-bold">Spatial Audio Rendering</div>
+<div class="text-[10px] text-on-surface-variant">Binaural 3D simulation for headphones</div>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant">Sound Effect</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-lowest border-outline-variant/20 rounded text-sm p-2.5" type="text" value="Deep_Space_Hum_02.wav"/>
+<button class="px-3 bg-surface-container-high rounded text-[10px] font-bold border border-white/10 hover:bg-white/5">BROWSE SFX</button>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant">Reverb Room</label>
+<select class="w-full bg-surface-container-lowest border-outline-variant/20 rounded text-sm p-2.5">
+<option>Cybernetic Cathedral</option>
+<option>Studio A (Dry)</option>
+<option>Large Warehouse</option>
+</select>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-on-surface-variant">Pan Curve (LR)</label>
+<div class="w-full h-16 bg-surface-container-lowest rounded-lg relative overflow-hidden flex items-center border border-white/5">
+<!-- Mock Pan Curve SVG -->
+<svg class="absolute inset-0 w-full h-full opacity-30" preserveaspectratio="none">
+<path d="M0,32 C50,0 150,64 250,32 S450,64 600,32" fill="none" stroke="#d2bbff" stroke-width="2"></path>
+</svg>
+<div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[1px] bg-white/10"></div>
+<div class="flex-1 text-center text-[10px] font-mono text-on-surface-variant z-10">L        CENTER        R</div>
+</div>
+<select class="w-full bg-surface-container-lowest border-outline-variant/20 rounded text-sm p-2.5 mt-2">
+<option>Dynamic Sinusoidal Pan</option>
+<option>Static Center</option>
+<option>Wide Stereo Split</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Bottom Bar -->
+<footer class="h-16 flex items-center justify-between px-8 bg-surface-container-lowest border-t border-white/5 z-20">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-emerald-400">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span class="text-xs font-bold">TTS Batches: 2 requests (optimized from 10)</span>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant/20"></div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="memory">memory</span>
+<span class="text-[10px] font-mono">GPU LOAD: 14%</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<div class="text-[10px] font-mono text-on-surface-variant">ESTIMATED EXPORT</div>
+<div class="text-sm font-bold">04:12 <span class="text-[10px] text-on-surface-variant font-normal">MIN</span></div>
+</div>
+<button class="bg-primary text-on-primary-fixed px-6 py-2.5 rounded font-black text-sm hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary/20">
+                    Approve &amp; Start Pipeline
+                </button>
+</div>
+</footer>
+</main>
+<!-- Floating Tooltip / Glassmorphism Mockup -->
+<div class="fixed bottom-24 right-8 glass-panel p-4 rounded-xl border border-white/10 shadow-2xl flex items-center gap-4 max-w-xs animate-pulse">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<div class="text-xs font-bold text-on-surface">Auto-Correct Active</div>
+<div class="text-[10px] text-on-surface-variant">AI has suggested 3 pacing adjustments to Scene 03.</div>
+</div>
+</div>
+</body></html>

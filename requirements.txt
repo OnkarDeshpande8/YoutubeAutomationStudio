@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+aiosqlite
+python-socketio
+pydub
+pedalboard
+ffmpeg-python
+httpx
+python-multipart
+yt-dlp
+python-dotenv
+uuid
+pydantic-settings

@@ -1,0 +1,40 @@
+{
+  "name": "youtube-automation-studio",
+  "version": "1.0.0",
+  "description": "YouTube Automation Studio - Complete Video Production Pipeline",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "npm run start",
+    "build": "electron-builder build"
+  },
+  "author": "Onkar",
+  "license": "ISC",
+  "dependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.onkar.youtubeautomation",
+    "productName": "YouTube Automation Studio",
+    "files": [
+      "electron/**/*",
+      "backend/**/*",
+      "electron/renderer/dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "electron/assets/icon.ico"
+    },
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend"
+      }
+    ]
+  }
+}

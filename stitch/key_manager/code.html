@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Key Manager — YT Automation Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#d2bbff",
+                        "inverse-on-surface": "#313030",
+                        "tertiary": "#ffb784",
+                        "background": "#131313",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "on-surface-variant": "#ccc3d8",
+                        "error": "#ffb4ab",
+                        "surface-container": "#201f1f",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-tint": "#d2bbff",
+                        "on-primary-container": "#ede0ff",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed-variant": "#523787",
+                        "surface-bright": "#3a3939",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary": "#3b1e6f",
+                        "on-secondary-container": "#c3a6ff",
+                        "on-tertiary-fixed": "#301400",
+                        "secondary-container": "#523787",
+                        "surface": "#131313",
+                        "on-tertiary": "#4f2500",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-variant": "#353534",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-primary": "#732ee4",
+                        "outline": "#958da1",
+                        "on-tertiary-container": "#ffe0cd",
+                        "surface-dim": "#131313",
+                        "tertiary-container": "#a15100",
+                        "primary-fixed": "#eaddff",
+                        "primary": "#d2bbff",
+                        "primary-container": "#7c3aed",
+                        "on-primary-fixed": "#25005a",
+                        "on-primary": "#3f008e",
+                        "surface-container-highest": "#353534",
+                        "outline-variant": "#4a4455",
+                        "secondary": "#d2bbff",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#eaddff",
+                        "tertiary-fixed": "#ffdcc6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .mono-text { font-family: 'JetBrains Mono', monospace; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #353534; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4a4455; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full z-40 bg-neutral-900 dark:bg-[#1c1b1b] font-sans text-sm tracking-tight Inter h-full w-64 flex flex-col border-r-0">
+<div class="p-6">
+<h1 class="text-lg font-bold tracking-tighter text-neutral-100">YT Automation</h1>
+<p class="text-xs text-neutral-400 opacity-70">Studio Pro</p>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="folder_copy">folder_copy</span>
+                Projects
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+                SFX Library
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-violet-300 bg-violet-500/10 border-r-2 border-violet-500 opacity-90 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="vpn_key">vpn_key</span>
+                Key Manager
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                Profiles
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-neutral-400 hover:bg-neutral-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-surface-container rounded-lg p-4 flex items-center gap-3">
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover" data-alt="Close-up portrait of a professional man with glasses in a modern office with soft blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGLGVLSYAw62_ZFs07UuY0JXSQUgznFc4f5XU-7eKAGKE3Ho6tBwZlEnN3FB5c2qIt6HwmidnL2rUWPpoQtH861YAExSFgy1HK5B5naM7b9VeEcNHhuJNUbD9RVBiqOg_OnbEk8gCcMLABp9IZZkKNjuMf_nhL9tkM4TfKQSGRFNq2ifDDCW7R9_K3i833yq6e0GH22tkcVyvMf4KrS23zHCjXY-hCZpXDKbDzQ4VQum-2WHU07IRalwnSfU4RsWrIfg5ZB11LGEBy"/>
+<div>
+<p class="font-semibold text-on-surface text-sm">Admin Account</p>
+<p class="text-xs text-on-surface-variant">Admin Avatar</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-8 z-30 bg-neutral-950 dark:bg-[#131313] border-b border-white/5 shadow-2xl shadow-black/50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black bg-gradient-to-br from-[#d2bbff] to-[#7c3aed] bg-clip-text text-transparent">YT Automation Studio</span>
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="search">search</span>
+</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-1 focus:ring-primary transition-all" placeholder="Search keys or accounts..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-neutral-400 hover:text-violet-300 transition-colors scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-neutral-400 hover:text-violet-300 transition-colors scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="bg-gradient-to-br from-[#d2bbff] to-[#7c3aed] text-on-primary-fixed font-semibold px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-all scale-95 active:scale-90">
+                Create Video
+            </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-8 min-h-screen bg-surface">
+<!-- Header -->
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="text-3xl font-extrabold tracking-tight mb-2">API Key Manager</h2>
+<p class="text-on-surface-variant max-w-xl">Centralized control for your AI and automation credentials. Monitor quotas and performance across all integrated services.</p>
+</div>
+<button class="bg-primary text-on-primary-fixed font-bold px-6 py-3 rounded flex items-center gap-2 hover:bg-primary-fixed-dim transition-colors shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Add Key
+            </button>
+</div>
+<!-- Table Section (No dividers, spacing logic) -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden mb-12">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] uppercase tracking-[0.1em] text-on-surface-variant/60 font-bold border-b border-white/5">
+<th class="px-6 py-4">Account</th>
+<th class="px-6 py-4">Key</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">TTS Quota</th>
+<th class="px-6 py-4">LLM Quota</th>
+<th class="px-6 py-4">Imagen Quota</th>
+<th class="px-6 py-4">Last Used</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="px-6 py-5 font-semibold text-sm">OpenAI_Master_01</td>
+<td class="px-6 py-5"><code class="mono-text text-xs opacity-60">sk-••••••••uX3w</code></td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-green-500/10 text-green-400 text-[10px] font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-green-400"></span> Active
+                                </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%]"></div>
+</div>
+<span class="text-xs text-on-surface-variant">75%</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[42%]"></div>
+</div>
+<span class="text-xs text-on-surface-variant">42%</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[12%]"></div>
+</div>
+<span class="text-xs text-on-surface-variant">12%</span>
+</div>
+</td>
+<td class="px-6 py-5 text-xs text-on-surface-variant">2 mins ago</td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 (Exhausted) -->
+<tr class="group hover:bg-surface-container transition-colors bg-error/5">
+<td class="px-6 py-5 font-semibold text-sm">ElevenLabs_Free_Tier</td>
+<td class="px-6 py-5"><code class="mono-text text-xs opacity-60">el-••••••••k92n</code></td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-error/10 text-error text-[10px] font-bold uppercase">
+                                    Exhausted
+                                </span>
+<p class="text-[9px] text-error mt-1">Resets in 8h 12m</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error w-full"></div>
+</div>
+<span class="text-xs text-error font-bold">100%</span>
+</div>
+</td>
+<td class="px-6 py-5"><span class="text-xs text-on-surface-variant opacity-30">—</span></td>
+<td class="px-6 py-5"><span class="text-xs text-on-surface-variant opacity-30">—</span></td>
+<td class="px-6 py-5 text-xs text-on-surface-variant">Yesterday</td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="px-6 py-5 font-semibold text-sm">Google_Cloud_Studio</td>
+<td class="px-6 py-5"><code class="mono-text text-xs opacity-60">gc-••••••••aA01</code></td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-green-500/10 text-green-400 text-[10px] font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-green-400"></span> Active
+                                </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[05%]"></div>
+</div>
+<span class="text-xs text-on-surface-variant">5%</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[88%]"></div>
+</div>
+<span class="text-xs text-on-surface-variant">88%</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[30%]"></div>
+</div>
+<span class="text-xs text-on-surface-variant">30%</span>
+</div>
+</td>
+<td class="px-6 py-5 text-xs text-on-surface-variant">Just now</td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="px-6 py-5 font-semibold text-sm">Anthropic_Internal</td>
+<td class="px-6 py-5"><code class="mono-text text-xs opacity-60">at-••••••••p19z</code></td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-400 text-[10px] font-bold uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span> Testing
+                                </span>
+</td>
+<td class="px-6 py-5"><span class="text-xs text-on-surface-variant opacity-30">—</span></td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-24 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[15%]"></div>
+</div>
+<span class="text-xs text-on-surface-variant">15%</span>
+</div>
+</td>
+<td class="px-6 py-5"><span class="text-xs text-on-surface-variant opacity-30">—</span></td>
+<td class="px-6 py-5 text-xs text-on-surface-variant">Never</td>
+<td class="px-6 py-5 text-right">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Bento Footer Section: Add New Key -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Form Card -->
+<div class="md:col-span-2 bg-surface-container p-8 rounded-xl border border-white/5">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="add_moderator">add_moderator</span>
+<h3 class="text-lg font-bold">Add New Service Key</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant/80 uppercase tracking-wider">Account Label</label>
+<input class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg px-4 py-3 text-sm focus:ring-1 focus:ring-primary focus:border-transparent transition-all" placeholder="e.g. Production_GPT4_Key" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant/80 uppercase tracking-wider">API Key Value</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-outline-variant/20 rounded-lg px-4 py-3 text-sm mono-text focus:ring-1 focus:ring-primary focus:border-transparent transition-all" placeholder="••••••••••••••••••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="info">info</span>
+                        Keys are encrypted before storage using AES-256 standards.
+                    </div>
+<button class="bg-primary-container text-on-primary-container font-bold px-8 py-3 rounded hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+                        Test &amp; Add
+                    </button>
+</div>
+</div>
+<!-- Security/Instruction Card -->
+<div class="bg-surface-container-high p-8 rounded-xl border border-white/5 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold mb-4">Security Protocol</h3>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="lock_clock">lock_clock</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">Automatic revocation detection enabled for all major LLM providers.</p>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="analytics">analytics</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">Quota alerts will be sent to your Slack/Discord if usage exceeds 90%.</p>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="shield">shield</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">Internal studio IP addresses are the only ones permitted to use these keys.</p>
+</li>
+</ul>
+</div>
+<div class="mt-6 pt-6 border-t border-white/5">
+<a class="text-xs text-primary font-bold hover:underline flex items-center gap-1" href="#">
+                        View Detailed Audit Log
+                        <span class="material-symbols-outlined text-[10px]" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+</body></html>
